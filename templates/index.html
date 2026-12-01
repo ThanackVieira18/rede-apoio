@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entre Nós | Rede de Apoio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="topo">
+    <a href="/" class="logo">Entre Nós<span>.</span></a>
+
+    <span class="selo">Um espaço de acolhimento</span>
+</header>
+
+<main class="principal">
+
+    <section class="apresentacao">
+
+        <div class="etiqueta">
+            <span class="ponto"></span>
+            Você não está sozinho(a)
+        </div>
+
+        <h1>
+            Às vezes, tudo que precisamos é de alguém
+            <span>que nos escute.</span>
+        </h1>
+
+        <p class="descricao">
+            Um espaço anônimo e acolhedor para compartilhar
+            sentimentos, conversar e encontrar apoio,
+            sem medo de julgamentos.
+        </p>
+
+        <div class="opcoes">
+
+            <article class="cartao">
+                <div class="icone">♡</div>
+
+                <h2>Quero conversar</h2>
+
+                <p>
+                    Se você precisa desabafar, existe alguém
+                    disposto a ouvir você.
+                </p>
+
+                <form action="/entrar/estudante" method="POST">
+                    <button type="submit" class="botao botao-principal">
+                        Encontrar acolhimento
+                    </button>
+                </form>
+            </article>
+
+            <article class="cartao">
+                <div class="icone">✿</div>
+
+                <h2>Quero acolher</h2>
+
+                <p>
+                    Ofereça seu tempo, escute com carinho
+                    e ajude alguém a se sentir acolhido.
+                </p>
+
+                <form action="/entrar/ouvinte" method="POST">
+                    <button type="submit" class="botao botao-secundario">
+                        Ser um ouvinte
+                    </button>
+                </form>
+            </article>
+
+        </div>
+
+        <div class="privacidade">
+            <span>🔒</span>
+
+            <p>
+                Não pedimos seu nome, e-mail ou matrícula.
+                Sua identidade não precisa ser revelada.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Entre Nós · IFPI Campus Piripiri</p>
+    <p>Um espaço de escuta, respeito e acolhimento.</p>
+</footer>
+
+</body>
+</html>

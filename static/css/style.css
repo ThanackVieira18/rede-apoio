@@ -1,0 +1,502 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+:root {
+    --verde: #8AC7E8;
+    --verde-escuro: #397FA8;
+    --verde-claro: #D5EBF8;
+    --creme: #EAF5FF;
+    --bege: #D9EDF8;
+    --texto: #18384F;
+    --texto-suave: #526D82;
+    --branco: #ffffff;
+    --borda: #C5DFEF;
+    --amarelo: #F5C842;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--creme);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--verde-escuro);
+}
+
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+.topo {
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--verde-escuro);
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--amarelo);
+}
+
+.selo {
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.conexao {
+    color: var(--verde-escuro);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ponto {
+    width: 9px;
+    height: 9px;
+    background: #75C99A;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+
+/* =================================
+   PÁGINA INICIAL
+================================= */
+
+.principal {
+    width: 100%;
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.apresentacao {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.apresentacao h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.25;
+    max-width: 750px;
+    margin: 0 auto 20px;
+    font-weight: 600;
+    color: #102F45;
+}
+
+.apresentacao h1 span {
+    color: #D6A900;
+}
+
+.descricao {
+    color: var(--texto-suave);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    text-align: left;
+}
+
+.cartao {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(50, 100, 140, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cartao:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(50, 100, 140, 0.12);
+}
+
+.icone {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.cartao h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: var(--texto);
+}
+
+.cartao p {
+    color: var(--texto-suave);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.botao {
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.botao-principal {
+    background: var(--verde);
+    color: #18384F;
+}
+
+.botao-principal:hover {
+    background: var(--verde-escuro);
+    color: white;
+}
+
+.botao-secundario {
+    background: var(--verde-claro);
+    color: #285B7C;
+}
+
+.botao-secundario:hover {
+    background: #C1E1F3;
+}
+
+.cartao form,
+.cartao button {
+    width: 100%;
+}
+
+.privacidade {
+    margin: 35px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 550px;
+    color: var(--texto-suave);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   RODAPÉ
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--texto-suave);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =================================
+   TELA DE ESPERA
+================================= */
+
+.espera-container {
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    max-width: 540px;
+    margin: 90px auto;
+    padding: 50px 35px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(50, 100, 140, 0.07);
+}
+
+.icone-grande {
+    width: 75px;
+    height: 75px;
+    background: var(--verde-claro);
+    color: var(--verde-escuro);
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    margin: 0 auto 25px;
+}
+
+.espera-container h1 {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: var(--texto);
+}
+
+.espera-container p {
+    color: var(--texto-suave);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.carregamento {
+    width: 35px;
+    height: 35px;
+    border: 4px solid var(--verde-claro);
+    border-top-color: var(--verde-escuro);
+    border-radius: 50%;
+    margin: 25px auto;
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.status-texto {
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+
+/* =================================
+   CHAT
+================================= */
+
+.chat-container {
+    max-width: 850px;
+    margin: 35px auto 60px;
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    box-shadow: 0 8px 25px rgba(50, 100, 140, 0.06);
+}
+
+.chat-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.chat-cabecalho h1 {
+    font-size: 21px;
+    margin-bottom: 8px;
+    color: var(--texto);
+}
+
+.chat-cabecalho p {
+    font-size: 13px;
+    color: var(--texto-suave);
+    line-height: 1.6;
+}
+
+.mensagens {
+    height: 390px;
+    overflow-y: auto;
+    padding: 25px 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mensagem {
+    max-width: 75%;
+    padding: 14px 17px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    color: var(--texto);
+}
+
+.mensagem.minha {
+    background: var(--verde-claro);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.mensagem.outra {
+    background: var(--creme);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.mensagem small {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.mensagem-sistema {
+    text-align: center;
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-bottom: 10px;
+}
+
+.form-chat {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid var(--borda);
+    padding-top: 20px;
+}
+
+.form-chat input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--borda);
+    background: var(--creme);
+    color: var(--texto);
+    border-radius: 12px;
+    padding: 15px;
+    outline: none;
+}
+
+.form-chat input:focus {
+    border-color: var(--verde-escuro);
+}
+
+.botao-encerrar {
+    display: block;
+    margin: 20px auto 0;
+    border: none;
+    background: transparent;
+    color: #A15C54;
+    padding: 12px;
+}
+
+.botao-encerrar:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   ALERTA DE SEGURANÇA
+================================= */
+
+.alerta-risco {
+    background: #FFF7E5;
+    border: 1px solid #F0D58A;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 20px 0;
+    color: #755C25;
+    line-height: 1.7;
+}
+
+.alerta-risco[hidden] {
+    display: none;
+}
+
+.alerta-risco p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.alerta-risco a {
+    font-weight: bold;
+}
+
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 650px) {
+
+    .topo {
+        padding: 20px;
+    }
+
+    .selo {
+        display: none;
+    }
+
+    .principal {
+        padding: 40px 18px;
+    }
+
+    .opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    .espera-container {
+        margin: 35px 15px;
+        padding: 35px 22px;
+    }
+
+    .chat-container {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    .mensagens {
+        height: 350px;
+    }
+
+    .form-chat {
+        flex-wrap: wrap;
+    }
+
+    .form-chat input {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .form-chat button {
+        width: 100%;
+    }
+
+    .mensagem {
+        max-width: 90%;
+    }
+}

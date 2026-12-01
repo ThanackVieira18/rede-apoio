@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversa | Entre Nós</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body
+    data-page="chat"
+    data-user-id="{{ usuario_id }}"
+    data-role="{{ papel }}"
+>
+
+<header class="topo">
+    <a href="/" class="logo">Entre Nós<span>.</span></a>
+
+    <span class="conexao">
+        <span class="ponto"></span>
+        Conversa ativa
+    </span>
+</header>
+
+<main class="chat-container">
+
+    <section class="chat-cabecalho">
+
+        <div class="icone">♡</div>
+
+        <div>
+            <h1>Um espaço para conversar</h1>
+
+            <p>
+                Você está em uma conversa anônima.
+                Converse com respeito e acolhimento.
+            </p>
+        </div>
+
+    </section>
+
+    <div id="alerta-risco" class="alerta-risco" hidden>
+        <strong>Você merece apoio e cuidado.</strong>
+
+        <p id="texto-alerta"></p>
+
+        <a href="https://cvv.org.br/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Acessar o atendimento do CVV
+        </a>
+    </div>
+
+    <section id="mensagens" class="mensagens">
+
+        <div class="mensagem-sistema">
+            A conversa começou. Este é um espaço de respeito e escuta.
+        </div>
+
+    </section>
+
+    <form id="form-mensagem" class="form-chat">
+
+        <input
+            type="text"
+            id="campo-mensagem"
+            placeholder="Escreva sua mensagem..."
+            maxlength="1000"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit" class="botao botao-principal">
+            Enviar
+        </button>
+
+    </form>
+
+    <button id="botao-encerrar" class="botao-encerrar">
+        Encerrar atendimento
+    </button>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
