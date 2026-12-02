@@ -42,7 +42,10 @@ app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 
+# Inicializa o banco de dados.
 inicializar_banco()
+
+# Realiza uma limpeza inicial de usuários expirados.
 limpar_sessoes_expiradas()
 
 
@@ -123,6 +126,9 @@ def sala_chat():
 @app.route("/api/status")
 def status():
 
+    # Verifica e exclui sessões com mais de duas horas.
+    limpar_sessoes_expiradas()
+
     usuario_id = session.get("usuario_id")
 
     if not usuario_id:
@@ -133,6 +139,7 @@ def status():
     usuario = buscar_usuario(usuario_id)
 
     if usuario is None:
+        session.clear()
         return jsonify({"status": "encerrado"})
 
     return jsonify({
@@ -147,12 +154,16 @@ def api_mensagens():
     usuario_id = session.get("usuario_id")
 
     if not usuario_id:
-        return jsonify({"erro": "Sessão não encontrada."}), 401
+        return jsonify({
+            "erro": "Sessão não encontrada."
+        }), 401
 
     conversa_id = obter_conversa(usuario_id)
 
     if not conversa_id:
-        return jsonify({"erro": "Conversa não encontrada."}), 404
+        return jsonify({
+            "erro": "Conversa não encontrada."
+        }), 404
 
     if request.method == "GET":
 
@@ -191,7 +202,9 @@ def encerrar():
 
     session.clear()
 
-    return jsonify({"sucesso": True})
+    return jsonify({
+        "sucesso": True
+    })
 
 
 @app.route("/cancelar", methods=["POST"])

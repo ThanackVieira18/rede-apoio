@@ -3,6 +3,7 @@ import sqlite3
 import os
 import time
 
+
 CAMINHO_BANCO = os.path.join(
     os.path.dirname(__file__),
     "database",
@@ -13,7 +14,11 @@ CAMINHO_BANCO = os.path.join(
 def conectar():
     os.makedirs(os.path.dirname(CAMINHO_BANCO), exist_ok=True)
 
-    conexao = sqlite3.connect(CAMINHO_BANCO, timeout=10)
+    conexao = sqlite3.connect(
+        CAMINHO_BANCO,
+        timeout=10
+    )
+
     conexao.row_factory = sqlite3.Row
     conexao.execute("PRAGMA foreign_keys = ON")
 
@@ -56,21 +61,35 @@ def inicializar_banco():
 
 
 def limpar_sessoes_expiradas():
+    """
+    Exclui usuários e conversas com mais de duas horas.
+    As mensagens são excluídas junto com suas conversas.
+    """
+
     limite = time.time() - (2 * 60 * 60)
 
     with conectar() as banco:
+
         expiradas = banco.execute("""
-            SELECT conversa_id
+            SELECT DISTINCT conversa_id
             FROM usuarios
             WHERE criado_em < ?
             AND conversa_id IS NOT NULL
         """, (limite,)).fetchall()
 
         for item in expiradas:
-            banco.execute(
-                "DELETE FROM conversas WHERE id = ?",
-                (item["conversa_id"],)
-            )
+
+            conversa_id = item["conversa_id"]
+
+            banco.execute("""
+                DELETE FROM conversas
+                WHERE id = ?
+            """, (conversa_id,))
+
+            banco.execute("""
+                DELETE FROM usuarios
+                WHERE conversa_id = ?
+            """, (conversa_id,))
 
         banco.execute("""
             DELETE FROM usuarios
@@ -80,15 +99,21 @@ def limpar_sessoes_expiradas():
 
 def criar_usuario(usuario_id, papel):
     with conectar() as banco:
+
         banco.execute("""
             INSERT INTO usuarios
             (id, papel, status, conversa_id, criado_em)
             VALUES (?, ?, 'aguardando', NULL, ?)
-        """, (usuario_id, papel, time.time()))
+        """, (
+            usuario_id,
+            papel,
+            time.time()
+        ))
 
 
 def buscar_usuario(usuario_id):
     with conectar() as banco:
+
         return banco.execute("""
             SELECT *
             FROM usuarios
@@ -98,6 +123,7 @@ def buscar_usuario(usuario_id):
 
 def listar_mensagens(conversa_id):
     with conectar() as banco:
+
         mensagens = banco.execute("""
             SELECT
                 mensagens.id,
@@ -105,29 +131,49 @@ def listar_mensagens(conversa_id):
                 mensagens.conteudo,
                 mensagens.criada_em,
                 usuarios.papel
+
             FROM mensagens
+
             LEFT JOIN usuarios
             ON usuarios.id = mensagens.remetente_id
+
             WHERE mensagens.conversa_id = ?
+
             ORDER BY mensagens.id
         """, (conversa_id,)).fetchall()
 
-        return [dict(mensagem) for mensagem in mensagens]
+        return [
+            dict(mensagem)
+            for mensagem in mensagens
+        ]
 
 
 def salvar_mensagem(conversa_id, remetente_id, conteudo):
+    """
+    Salva a mensagem somente se a conversa estiver ativa
+    e o usuário ainda pertencer a ela.
+    """
+
     with conectar() as banco:
-        banco.execute("""
+
+        resultado = banco.execute("""
             INSERT INTO mensagens
             (conversa_id, remetente_id, conteudo, criada_em)
+
             SELECT ?, ?, ?, ?
+
             WHERE EXISTS (
-                SELECT 1 FROM conversas
-                WHERE id = ? AND ativa = 1
+                SELECT 1
+                FROM conversas
+                WHERE id = ?
+                AND ativa = 1
             )
+
             AND EXISTS (
-                SELECT 1 FROM usuarios
-                WHERE id = ? AND conversa_id = ?
+                SELECT 1
+                FROM usuarios
+                WHERE id = ?
+                AND conversa_id = ?
                 AND status = 'conversando'
             )
         """, (
@@ -140,17 +186,24 @@ def salvar_mensagem(conversa_id, remetente_id, conteudo):
             conversa_id
         ))
 
+        return resultado.rowcount > 0
+
 
 def cancelar_usuario(usuario_id):
-    with conectar() as banco:
-        banco.execute(
-            "DELETE FROM usuarios WHERE id = ?",
-            (usuario_id,)
-        )
+    """
+    Cancela o usuário e exclui sua conversa, se existir.
+    """
+
+    excluir_conversa(usuario_id)
 
 
 def excluir_conversa(usuario_id):
+    """
+    Exclui a conversa, suas mensagens e os participantes.
+    """
+
     with conectar() as banco:
+
         usuario = banco.execute("""
             SELECT conversa_id
             FROM usuarios
@@ -163,16 +216,20 @@ def excluir_conversa(usuario_id):
         conversa_id = usuario["conversa_id"]
 
         if conversa_id:
+
+            # Exclui a conversa e suas mensagens.
             banco.execute("""
                 DELETE FROM conversas
                 WHERE id = ?
             """, (conversa_id,))
 
+            # Exclui os dois participantes.
             banco.execute("""
                 DELETE FROM usuarios
                 WHERE conversa_id = ?
             """, (conversa_id,))
 
+        # Garante a exclusão do usuário que solicitou.
         banco.execute("""
             DELETE FROM usuarios
             WHERE id = ?

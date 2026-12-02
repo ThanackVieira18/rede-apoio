@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +13,17 @@
 
 <body data-page="espera">
 
+<header class="topo">
+    <a href="/" class="logo">Entre Nós<span>.</span></a>
+    <span class="selo">Um espaço de escuta e acolhimento</span>
+</header>
+
 <main class="espera-container">
+
+    <div class="etiqueta">
+        <span class="ponto"></span>
+        Você deu um passo importante
+    </div>
 
     <div class="icone-grande">♡</div>
 
@@ -22,6 +31,7 @@
 
     <p>
         Obrigado por dar esse passo.
+        Você não precisa enfrentar tudo sozinho.
         Aguarde um pouquinho enquanto encontramos
         um ouvinte disponível.
     </p>
@@ -32,6 +42,11 @@
         Procurando um ouvinte...
     </p>
 
+    <div class="mensagem-acolhimento">
+        <span>“</span>
+        <p>Seus sentimentos merecem espaço, respeito e atenção.</p>
+    </div>
+
     <form action="/cancelar" method="POST">
         <button class="botao botao-secundario" type="submit">
             Cancelar
@@ -39,6 +54,11 @@
     </form>
 
 </main>
+
+<footer>
+    <p><strong>Entre Nós</strong> · IFPI Campus Piripiri</p>
+    <p>Você merece ser ouvido sem julgamentos.</p>
+</footer>
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 

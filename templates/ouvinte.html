@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +13,17 @@
 
 <body data-page="espera">
 
+<header class="topo">
+    <a href="/" class="logo">Entre Nós<span>.</span></a>
+    <span class="selo">Um espaço de escuta e acolhimento</span>
+</header>
+
 <main class="espera-container">
+
+    <div class="etiqueta">
+        <span class="ponto"></span>
+        Sua presença faz diferença
+    </div>
 
     <div class="icone-grande">✿</div>
 
@@ -23,6 +32,8 @@
     <p>
         Sua disposição para ouvir pode fazer
         diferença na vida de alguém.
+        Às vezes, oferecer atenção é uma das
+        formas mais bonitas de acolher.
     </p>
 
     <div class="carregamento"></div>
@@ -31,6 +42,11 @@
         Aguardando alguém que precise conversar...
     </p>
 
+    <div class="mensagem-acolhimento">
+        <span>“</span>
+        <p>Escutar com respeito também é uma forma de cuidar.</p>
+    </div>
+
     <form action="/cancelar" method="POST">
         <button class="botao botao-secundario" type="submit">
             Ficar indisponível
@@ -38,6 +54,11 @@
     </form>
 
 </main>
+
+<footer>
+    <p><strong>Entre Nós</strong> · IFPI Campus Piripiri</p>
+    <p>Um espaço de escuta, respeito e acolhimento.</p>
+</footer>
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 

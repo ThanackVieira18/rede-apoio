@@ -1,32 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102A43">
 
     <title>Entre Nós | Rede de Apoio</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <header class="topo">
-    <a href="/" class="logo">Entre Nós<span>.</span></a>
+    <a href="/" class="logo">Entre Nós<span></span></a>
 
-    <span class="selo">Um espaço de acolhimento</span>
+    <span class="selo">
+        Rede Anônima de Apoio Emocional para Estudantes
+    </span>
 </header>
 
 <main class="principal">
 
+    <!-- FRASES DA LATERAL ESQUERDA -->
+    <aside class="frases-lateral frases-esquerda">
+
+        <article class="frase-card frase-um">
+            <span class="aspas">“</span>
+            <p>Você não precisa estar bem o tempo todo.</p>
+            <span class="frase-detalhe">Tudo bem sentir.</span>
+        </article>
+
+        <article class="frase-card frase-dois">
+            <span class="aspas">“</span>
+            <p>Um passo de cada vez também é progresso.</p>
+        </article>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
     <section class="apresentacao">
 
         <div class="etiqueta">
             <span class="ponto"></span>
-            Você não está sozinho(a)
+            Um espaço seguro para conversar
         </div>
 
         <h1>
@@ -55,9 +73,11 @@
                 <form action="/entrar/estudante" method="POST">
                     <button type="submit" class="botao botao-principal">
                         Encontrar acolhimento
+                        <span>→</span>
                     </button>
                 </form>
             </article>
+
 
             <article class="cartao">
                 <div class="icone">✿</div>
@@ -72,6 +92,7 @@
                 <form action="/entrar/ouvinte" method="POST">
                     <button type="submit" class="botao botao-secundario">
                         Ser um ouvinte
+                        <span>→</span>
                     </button>
                 </form>
             </article>
@@ -79,20 +100,38 @@
         </div>
 
         <div class="privacidade">
-            <span>🔒</span>
+            <span class="privacidade-icone">✦</span>
 
             <p>
-                Não pedimos seu nome, e-mail ou matrícula.
-                Sua identidade não precisa ser revelada.
+                Você não precisa informar seu nome,
+                e-mail ou matrícula para participar.
             </p>
         </div>
 
     </section>
 
+
+    <!-- FRASES DA LATERAL DIREITA -->
+    <aside class="frases-lateral frases-direita">
+
+        <article class="frase-card frase-tres">
+            <span class="aspas">“</span>
+            <p>Seus sentimentos são importantes.</p>
+            <span class="frase-detalhe">Você merece ser ouvido.</span>
+        </article>
+
+        <article class="frase-card frase-quatro">
+            <span class="aspas">“</span>
+            <p>Não é fraqueza precisar de ajuda.</p>
+        </article>
+
+    </aside>
+
 </main>
 
+
 <footer>
-    <p>Entre Nós · IFPI Campus Piripiri</p>
+    <p><strong>Entre Nós</strong> · IFPI Campus Piripiri</p>
     <p>Um espaço de escuta, respeito e acolhimento.</p>
 </footer>
 

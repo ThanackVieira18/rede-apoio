@@ -12,6 +12,7 @@ from moderacao import verificar_mensagem
 def obter_conversa(usuario_id):
 
     with conectar() as banco:
+
         conversa = banco.execute("""
             SELECT conversa_id
             FROM usuarios
@@ -50,17 +51,22 @@ def enviar_mensagem(usuario_id, conversa_id, mensagem):
     if moderacao["bloqueada"]:
         return {
             "enviada": False,
-            "erro": "Mensagem bloqueada: não envie ofensas ou ataques."
-            ,
+            "erro": "Mensagem bloqueada: não envie ofensas ou ataques.",
             "risco": moderacao["risco"],
             "alerta": moderacao["alerta"]
         }
 
-    salvar_mensagem(
+    salva = salvar_mensagem(
         conversa_id,
         usuario_id,
         mensagem
     )
+
+    if not salva:
+        return {
+            "enviada": False,
+            "erro": "A conversa foi encerrada ou não está mais disponível."
+        }
 
     return {
         "enviada": True,
