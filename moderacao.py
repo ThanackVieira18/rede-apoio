@@ -11,7 +11,25 @@ OFENSAS = [
     "desgraçado",
     "otario",
     "babaca",
-    "inutil"
+    "inutil",
+    "jumento",
+    "incapaz",
+    "filho da puta",
+    "deficiente",
+    "incompetente",
+    "ridiculo",
+    "nojento",
+    "lixo",
+    "fracassado",
+    "covarde",
+    "vagabundo",
+    "estupido",
+    "maldito",
+    "escroto",
+    "palhaco",
+    "safado",
+    "verme",
+    "bosta"
 ]
 
 PALAVRAS_DE_RISCO = [

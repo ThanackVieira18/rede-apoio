@@ -817,35 +817,269 @@ footer strong {
    ALERTA DE RISCO
 ========================================= */
 
+
+
+
+
+/* =========================================
+   POPUPS DE MODERAÇÃO E APOIO
+========================================= */
+
+.modal-moderacao {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.modal-moderacao[hidden] {
+    display: none !important;
+}
+
+.modal-fundo {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(8, 25, 43, 0.76);
+    backdrop-filter: blur(7px);
+}
+
+/* Cartão dos alertas */
+
 .alerta-risco {
-    margin: 18px 0;
-    padding: 18px;
+    position: relative;
+    z-index: 1;
 
-    color: #604B12;
-    background: #FFF8DF;
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
 
-    border: 1px solid #F0D783;
-    border-left: 5px solid var(--amarelo);
+    margin: 0;
+    padding: 30px;
 
-    border-radius: 12px;
+    color: #18384F;
+    background: #FFFFFF;
+
+    border: 1px solid #F2CACA;
+    border-left: 6px solid #D93636;
+    border-radius: 18px;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.30);
+
+    animation: aparecerModal 0.3s ease;
 }
 
-.alerta-risco strong {
-    display: block;
-    margin-bottom: 8px;
+/* Botão fechar */
+
+.fechar-alerta {
+    position: absolute;
+    top: 13px;
+    right: 16px;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    color: #526D82;
+    background: #F2F4F6;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: 0.2s;
 }
 
-.alerta-risco p {
+.fechar-alerta:hover {
+    color: #FFFFFF;
+    background: #D93636;
+}
+
+/* Cabeçalho */
+
+.alerta-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 18px;
+    padding-right: 25px;
+}
+
+.alerta-icone {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #C62828;
+    background: #FDE8E8;
+
+    border: 1px solid #F5C2C2;
+    border-radius: 13px;
+
+    font-size: 25px;
+}
+
+.alerta-titulo strong {
+    color: #B42323;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Identificação */
+
+.alerta-categoria {
+    display: inline-block;
+
     margin-bottom: 10px;
+    padding: 5px 10px;
 
-    font-size: 13px;
-    line-height: 1.6;
+    color: #B42323;
+    background: #FDE8E8;
+
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
 }
 
-.alerta-risco a {
+.categoria-apoio {
     color: #245C83;
-    font-weight: 700;
+    background: #EAF4FA;
 }
+
+/* Textos */
+
+.alerta-risco > p {
+    margin-bottom: 14px;
+
+    color: #526D82;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Popup específico de risco */
+
+.popup-risco h3 {
+    margin-bottom: 14px;
+
+    color: #183F60;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.apoio-divisor {
+    height: 1px;
+    margin: 22px 0;
+
+    background: #E5EAF0;
+}
+
+/* Informações do CVV */
+
+.contato-cvv {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+
+    margin-top: 15px;
+    padding: 20px;
+
+    background: #F2F7FB;
+
+    border: 1px solid #D5E5F1;
+    border-radius: 14px;
+}
+
+.telefone-cvv {
+    color: #D93636;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.contato-cvv strong {
+    color: #18384F;
+    font-size: 13px;
+}
+
+.contato-cvv span:not(.telefone-cvv) {
+    color: #526D82;
+    font-size: 12px;
+}
+
+.contato-cvv a {
+    margin-top: 8px;
+
+    color: #245C83;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: underline;
+
+    transition: color 0.2s;
+}
+
+.contato-cvv a:hover {
+    color: #D93636;
+}
+
+.alerta-risco .aviso-emergencia {
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+/* Animação */
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsividade */
+
+@media (max-width: 600px) {
+
+    .alerta-risco {
+        padding: 24px 19px;
+    }
+
+    .alerta-titulo strong {
+        font-size: 16px;
+    }
+
+    .popup-risco h3 {
+        font-size: 17px;
+    }
+
+    .telefone-cvv {
+        font-size: 36px;
+    }
+
+}
+
+
+
 
 
 /* =========================================
@@ -1117,5 +1351,144 @@ footer strong {
 
     .espera-container h1 {
         font-size: 24px;
+    }
+}
+
+
+/* =================================
+   AVALIAÇÃO ANÔNIMA
+================================= */
+
+.popup-avaliacao {
+    text-align: center;
+}
+
+.popup-avaliacao .alerta-titulo {
+    text-align: left;
+}
+
+.popup-avaliacao h3 {
+    margin: 24px 0 10px;
+}
+
+.popup-avaliacao p {
+    line-height: 1.6;
+}
+
+.botoes-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.botoes-avaliacao button {
+    width: 100%;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.botao-avaliacao-negativa {
+    background: #eaf2f8;
+    color: #18384f;
+    border: 1px solid #c8dce9;
+    border-radius: 10px;
+}
+
+.botao-avaliacao-negativa:hover {
+    background: #dcebf5;
+}
+
+.botoes-avaliacao button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensagem-avaliacao {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.voltar-avaliacao {
+    margin-top: 15px;
+    background: transparent;
+    border: none;
+    color: #397fa8;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.voltar-avaliacao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   IDENTIFICAÇÃO E VISUAL DAS MENSAGENS
+========================================= */
+
+/* Organização dos balões */
+.mensagem {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    max-width: 75%;
+    gap: 4px;
+}
+
+/* Nome de quem enviou */
+.identificacao-mensagem {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* Nome nas mensagens enviadas por você */
+.mensagem.minha .identificacao-mensagem {
+    color: #D5EBF8;
+}
+
+/* Nome nas mensagens recebidas */
+.mensagem.outra .identificacao-mensagem {
+    color: #245C83;
+}
+
+/* Texto da mensagem */
+.conteudo-mensagem {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Horário */
+.horario-mensagem {
+    align-self: flex-end;
+    margin-top: 3px;
+    font-size: 10px;
+    opacity: 0.75;
+}
+
+/* Mensagens próprias à direita */
+.mensagem.minha {
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Mensagens recebidas à esquerda */
+.mensagem.outra {
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+/* Ajuste para celular */
+@media (max-width: 600px) {
+    .mensagem {
+        max-width: 90%;
+    }
+
+    .identificacao-mensagem {
+        font-size: 10px;
     }
 }

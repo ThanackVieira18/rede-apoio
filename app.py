@@ -18,7 +18,8 @@ from armazenamento import (
     limpar_sessoes_expiradas,
     criar_usuario,
     buscar_usuario,
-    cancelar_usuario
+    cancelar_usuario,
+    registrar_avaliacao
 )
 
 from pareamento import tentar_parear
@@ -190,6 +191,44 @@ def api_mensagens():
         return jsonify(resultado), 400
 
     return jsonify(resultado)
+
+
+@app.route("/api/avaliacao", methods=["POST"])
+def api_avaliacao():
+
+    usuario_id = session.get("usuario_id")
+
+    if not usuario_id:
+        return jsonify({
+            "erro": "Sessão não encontrada."
+        }), 401
+
+    dados = request.get_json(silent=True) or {}
+
+    resposta = dados.get("resposta")
+
+    if resposta not in ["sim", "nao"]:
+        return jsonify({
+            "erro": "Avaliação inválida."
+        }), 400
+
+    # Registra somente a resposta, sem associar ao usuário.
+    registrada = registrar_avaliacao(resposta)
+
+    if not registrada:
+        return jsonify({
+            "erro": "Não foi possível registrar sua avaliação."
+        }), 400
+
+    # Encerra o atendimento e exclui os dados temporários.
+    encerrar_atendimento(usuario_id)
+
+    session.clear()
+
+    return jsonify({
+        "sucesso": True,
+        "mensagem": "Obrigado por avaliar nossa conversa!"
+    })
 
 
 @app.route("/encerrar", methods=["POST"])

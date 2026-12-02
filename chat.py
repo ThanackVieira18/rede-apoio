@@ -48,10 +48,11 @@ def enviar_mensagem(usuario_id, conversa_id, mensagem):
 
     moderacao = verificar_mensagem(mensagem)
 
-    if moderacao["bloqueada"]:
+    # Bloqueia mensagens ofensivas e mensagens identificadas como risco.
+    if moderacao["bloqueada"] or moderacao["risco"]:
         return {
             "enviada": False,
-            "erro": "Mensagem bloqueada: não envie ofensas ou ataques.",
+            "erro": "Mensagem bloqueada: identificada pela moderação.",
             "risco": moderacao["risco"],
             "alerta": moderacao["alerta"]
         }
@@ -70,8 +71,8 @@ def enviar_mensagem(usuario_id, conversa_id, mensagem):
 
     return {
         "enviada": True,
-        "risco": moderacao["risco"],
-        "alerta": moderacao["alerta"]
+        "risco": False,
+        "alerta": None
     }
 
 

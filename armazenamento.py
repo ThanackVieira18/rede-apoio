@@ -57,6 +57,12 @@ def inicializar_banco():
 
             CREATE INDEX IF NOT EXISTS indice_mensagens
             ON mensagens(conversa_id);
+
+            CREATE TABLE IF NOT EXISTS avaliacoes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                resposta TEXT NOT NULL,
+                criada_em REAL NOT NULL
+            );
         """)
 
 
@@ -234,3 +240,54 @@ def excluir_conversa(usuario_id):
             DELETE FROM usuarios
             WHERE id = ?
         """, (usuario_id,))
+
+
+def registrar_avaliacao(resposta):
+    """
+    Registra uma avaliação sem armazenar dados do usuário
+    ou identificar a conversa.
+    """
+
+    opcoes_validas = ["sim", "nao"]
+
+    if resposta not in opcoes_validas:
+        return False
+
+    with conectar() as banco:
+
+        banco.execute("""
+            INSERT INTO avaliacoes
+            (resposta, criada_em)
+            VALUES (?, ?)
+        """, (
+            resposta,
+            time.time()
+        ))
+
+    return True
+
+
+def obter_avaliacoes():
+    """
+    Retorna a quantidade de avaliações positivas e negativas.
+    """
+
+    with conectar() as banco:
+
+        resultado = banco.execute("""
+            SELECT
+                resposta,
+                COUNT(*) AS quantidade
+            FROM avaliacoes
+            GROUP BY resposta
+        """).fetchall()
+
+        avaliacoes = {
+            "sim": 0,
+            "nao": 0
+        }
+
+        for item in resultado:
+            avaliacoes[item["resposta"]] = item["quantidade"]
+
+        return avaliacoes

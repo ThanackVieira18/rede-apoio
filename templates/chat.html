@@ -1,22 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Conversa | Entre Nós</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<body
-    data-page="chat"
-    data-user-id="{{ usuario_id }}"
-    data-role="{{ papel }}"
->
+<body data-page="chat"
+      data-user-id="{{ usuario_id }}"
+      data-role="{{ papel }}">
 
 <header class="topo">
     <a href="/" class="logo">Entre Nós<span>.</span></a>
@@ -44,17 +40,124 @@
 
     </section>
 
-    <div id="alerta-risco" class="alerta-risco" hidden>
-        <strong>Você merece apoio e cuidado.</strong>
 
-        <p id="texto-alerta"></p>
+    <!-- POPUP DE MODERAÇÃO: MENSAGEM OFENSIVA -->
 
-        <a href="https://cvv.org.br/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Acessar o atendimento do CVV
-        </a>
+    <div id="modal-moderacao"
+         class="modal-moderacao"
+         hidden>
+
+        <div class="modal-fundo" id="fundo-modal-moderacao"></div>
+
+        <section class="alerta-risco"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="titulo-moderacao">
+
+            <button type="button"
+                    id="fechar-moderacao"
+                    class="fechar-alerta"
+                    aria-label="Fechar">
+                &times;
+            </button>
+
+            <div class="alerta-titulo">
+
+                <span class="alerta-icone">⚠</span>
+
+                <strong id="titulo-moderacao">
+                    Atenção: mensagem não enviada
+                </strong>
+
+            </div>
+
+            <span class="alerta-categoria">
+                MODERAÇÃO
+            </span>
+
+            <p>
+                Sua mensagem foi identificada pela moderação automática
+                e não foi enviada.
+            </p>
+
+            <p>
+                Este é um espaço de acolhimento, respeito e escuta.
+                Evite ofensas, julgamentos ou ataques pessoais.
+            </p>
+
+        </section>
+
     </div>
+
+
+    <!-- POPUP DE APOIO: DETECÇÃO DE TERMOS DE RISCO -->
+
+    <div id="modal-risco"
+         class="modal-moderacao"
+         hidden>
+
+        <div class="modal-fundo" id="fundo-modal-risco"></div>
+
+        <section class="alerta-risco popup-risco"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="titulo-risco">
+
+            <button type="button"
+                    id="fechar-risco"
+                    class="fechar-alerta"
+                    aria-label="Fechar">
+                &times;
+            </button>
+
+            <div class="alerta-titulo">
+
+                <span class="alerta-icone">♡</span>
+
+                <strong id="titulo-risco">
+                    Você merece apoio e cuidado
+                </strong>
+
+            </div>
+
+            <span class="alerta-categoria categoria-apoio">
+                ATENÇÃO E APOIO
+            </span>
+
+            <p id="texto-risco">
+                Percebemos que sua mensagem pode indicar uma situação
+                difícil. Você não precisa enfrentar isso sozinho(a).
+            </p>
+
+            <div class="apoio-divisor"></div>
+
+            <h3>CVV — Centro de Valorização da Vida</h3>
+
+            <div class="contato-cvv">
+
+                <span class="telefone-cvv">188</span>
+
+                <span>Ligação gratuita, 24 horas.</span>
+
+                <a href="https://cvv.org.br/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Atendimento via chat: cvv.org.br
+                </a>
+
+            </div>
+
+            <p class="aviso-emergencia">
+                Se houver perigo imediato, procure um serviço de emergência
+                ou alguém de confiança.
+            </p>
+
+        </section>
+
+    </div>
+
+
+    <!-- MENSAGENS DA CONVERSA -->
 
     <section id="mensagens" class="mensagens">
 
@@ -63,6 +166,9 @@
         </div>
 
     </section>
+
+
+    <!-- CAMPO DE ENVIO -->
 
     <form id="form-mensagem" class="form-chat">
 
@@ -81,9 +187,74 @@
 
     </form>
 
+
     <button id="botao-encerrar" class="botao-encerrar">
         Encerrar atendimento
     </button>
+
+
+    <!-- POPUP DE AVALIAÇÃO ANÔNIMA -->
+
+    <div id="modal-avaliacao"
+         class="modal-moderacao"
+         hidden>
+
+        <div class="modal-fundo"></div>
+
+        <section class="alerta-risco popup-avaliacao"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="titulo-avaliacao">
+
+            <div class="alerta-titulo">
+
+                <span class="alerta-icone">♡</span>
+
+                <strong id="titulo-avaliacao">
+                    Sua opinião é importante!
+                </strong>
+
+            </div>
+
+            <span class="alerta-categoria categoria-apoio">
+                AVALIAÇÃO ANÔNIMA
+            </span>
+
+            <h3>Esta conversa ajudou você?</h3>
+
+            <p>
+                Sua resposta é anônima e nos ajuda a melhorar
+                nosso espaço de acolhimento.
+            </p>
+
+            <div class="botoes-avaliacao">
+
+                <button type="button"
+                        class="botao botao-principal"
+                        data-avaliacao="sim">
+                    😊 Sim, ajudou
+                </button>
+
+                <button type="button"
+                        class="botao botao-avaliacao-negativa"
+                        data-avaliacao="nao">
+                    😔 Não muito
+                </button>
+
+            </div>
+
+            <p id="mensagem-avaliacao"
+               class="mensagem-avaliacao"></p>
+
+            <button type="button"
+                    id="voltar-avaliacao"
+                    class="voltar-avaliacao">
+                Voltar à conversa
+            </button>
+
+        </section>
+
+    </div>
 
 </main>
 
