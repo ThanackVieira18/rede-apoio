@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -14,38 +13,48 @@
       data-user-id="{{ usuario_id }}"
       data-role="{{ papel }}">
 
+<!-- MENU LATERAL -->
+<aside class="menu-lateral">
+    <span class="menu-logo">Entre Nós<span>.</span></span>
+
+    <nav class="menu-nav" aria-label="Menu">
+        <a href="https://cvv.org.br/" target="_blank" rel="noopener noreferrer"
+           class="menu-item" data-abrir-risco><b>☏</b> Ajuda agora</a>
+    </nav>
+</aside>
+
 <header class="topo">
     <a href="/" class="logo">Entre Nós<span>.</span></a>
 
     <span class="conexao">
         <span class="ponto"></span>
-        Conversa ativa
+        <span id="estado-conexao">Conversa ativa</span>
     </span>
 </header>
 
 <main class="chat-container">
 
     <section class="chat-cabecalho">
-
         <div class="icone">♡</div>
 
         <div>
             <h1>Um espaço para conversar</h1>
-
             <p>
                 Você está em uma conversa anônima.
                 Converse com respeito e acolhimento.
             </p>
         </div>
-
     </section>
 
 
-    <!-- POPUP DE MODERAÇÃO: MENSAGEM OFENSIVA -->
+    <div class="faixa-privacidade">
+        ✦
+        <p>Conversa anônima. Tudo é apagado quando o atendimento termina.</p>
+    </div>
 
-    <div id="modal-moderacao"
-         class="modal-moderacao"
-         hidden>
+
+    <!-- POPUP DE MODERAÇÃO: MENSAGEM OFENSIVA -->
+    <div id="modal-moderacao" class="modal-moderacao" hidden>
 
         <div class="modal-fundo" id="fundo-modal-moderacao"></div>
 
@@ -54,26 +63,19 @@
                  aria-modal="true"
                  aria-labelledby="titulo-moderacao">
 
-            <button type="button"
-                    id="fechar-moderacao"
-                    class="fechar-alerta"
-                    aria-label="Fechar">
+            <button type="button" id="fechar-moderacao"
+                    class="fechar-alerta" aria-label="Fechar">
                 &times;
             </button>
 
             <div class="alerta-titulo">
-
                 <span class="alerta-icone">⚠</span>
-
                 <strong id="titulo-moderacao">
                     Atenção: mensagem não enviada
                 </strong>
-
             </div>
 
-            <span class="alerta-categoria">
-                MODERAÇÃO
-            </span>
+            <span class="alerta-categoria">MODERAÇÃO</span>
 
             <p>
                 Sua mensagem foi identificada pela moderação automática
@@ -84,17 +86,12 @@
                 Este é um espaço de acolhimento, respeito e escuta.
                 Evite ofensas, julgamentos ou ataques pessoais.
             </p>
-
         </section>
-
     </div>
 
 
     <!-- POPUP DE APOIO: DETECÇÃO DE TERMOS DE RISCO -->
-
-    <div id="modal-risco"
-         class="modal-moderacao"
-         hidden>
+    <div id="modal-risco" class="modal-moderacao" hidden>
 
         <div class="modal-fundo" id="fundo-modal-risco"></div>
 
@@ -103,21 +100,16 @@
                  aria-modal="true"
                  aria-labelledby="titulo-risco">
 
-            <button type="button"
-                    id="fechar-risco"
-                    class="fechar-alerta"
-                    aria-label="Fechar">
+            <button type="button" id="fechar-risco"
+                    class="fechar-alerta" aria-label="Fechar">
                 &times;
             </button>
 
             <div class="alerta-titulo">
-
                 <span class="alerta-icone">♡</span>
-
                 <strong id="titulo-risco">
                     Você merece apoio e cuidado
                 </strong>
-
             </div>
 
             <span class="alerta-categoria categoria-apoio">
@@ -134,9 +126,7 @@
             <h3>CVV — Centro de Valorização da Vida</h3>
 
             <div class="contato-cvv">
-
                 <span class="telefone-cvv">188</span>
-
                 <span>Ligação gratuita, 24 horas.</span>
 
                 <a href="https://cvv.org.br/"
@@ -144,34 +134,26 @@
                    rel="noopener noreferrer">
                     Atendimento via chat: cvv.org.br
                 </a>
-
             </div>
 
             <p class="aviso-emergencia">
                 Se houver perigo imediato, procure um serviço de emergência
                 ou alguém de confiança.
             </p>
-
         </section>
-
     </div>
 
 
     <!-- MENSAGENS DA CONVERSA -->
-
     <section id="mensagens" class="mensagens">
-
         <div class="mensagem-sistema">
             A conversa começou. Este é um espaço de respeito e escuta.
         </div>
-
     </section>
 
 
     <!-- CAMPO DE ENVIO -->
-
     <form id="form-mensagem" class="form-chat">
-
         <input
             type="text"
             id="campo-mensagem"
@@ -184,9 +166,9 @@
         <button type="submit" class="botao botao-principal">
             Enviar
         </button>
-
     </form>
 
+    <p id="contador-caracteres" class="contador-caracteres">0 / 1000</p>
 
     <button id="botao-encerrar" class="botao-encerrar">
         Encerrar atendimento
@@ -194,10 +176,7 @@
 
 
     <!-- POPUP DE AVALIAÇÃO ANÔNIMA -->
-
-    <div id="modal-avaliacao"
-         class="modal-moderacao"
-         hidden>
+    <div id="modal-avaliacao" class="modal-moderacao" hidden>
 
         <div class="modal-fundo"></div>
 
@@ -207,13 +186,10 @@
                  aria-labelledby="titulo-avaliacao">
 
             <div class="alerta-titulo">
-
                 <span class="alerta-icone">♡</span>
-
                 <strong id="titulo-avaliacao">
                     Sua opinião é importante!
                 </strong>
-
             </div>
 
             <span class="alerta-categoria categoria-apoio">
@@ -228,7 +204,6 @@
             </p>
 
             <div class="botoes-avaliacao">
-
                 <button type="button"
                         class="botao botao-principal"
                         data-avaliacao="sim">
@@ -240,20 +215,69 @@
                         data-avaliacao="nao">
                     😔 Não muito
                 </button>
-
             </div>
 
-            <p id="mensagem-avaliacao"
-               class="mensagem-avaliacao"></p>
+            <p id="mensagem-avaliacao" class="mensagem-avaliacao"></p>
 
-            <button type="button"
-                    id="voltar-avaliacao"
+            <button type="button" id="voltar-avaliacao"
                     class="voltar-avaliacao">
                 Voltar à conversa
             </button>
-
         </section>
+    </div>
 
+<!-- DIÁLOGO PRÓPRIO (substitui alert e confirm) -->
+    <div id="modal-dialogo" class="modal-moderacao" hidden>
+
+        <div class="modal-fundo"></div>
+
+        <section class="alerta-risco popup-dialogo"
+                 role="alertdialog"
+                 aria-modal="true"
+                 aria-labelledby="dialogo-titulo">
+
+            <div class="alerta-titulo">
+                <span class="alerta-icone">✦</span>
+                <strong id="dialogo-titulo"></strong>
+            </div>
+
+            <p id="dialogo-texto"></p>
+
+            <div class="botoes-dialogo">
+                <button type="button" id="dialogo-cancelar"
+                        class="botao botao-secundario"></button>
+                <button type="button" id="dialogo-confirmar"
+                        class="botao botao-principal"></button>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- TELA DE AGRADECIMENTO (depois da avaliação) -->
+    <div id="modal-agradecimento" class="modal-moderacao" hidden>
+
+        <div class="modal-fundo"></div>
+
+        <section class="alerta-risco popup-dialogo popup-centro"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="titulo-agradecimento">
+
+            <div class="icone-grande">♡</div>
+
+            <h3 id="titulo-agradecimento">Obrigado por ter vindo.</h3>
+
+            <p>
+                Sua conversa foi apagada e sua avaliação foi registrada
+                de forma anônima. Você pode voltar quando precisar.
+            </p>
+
+            <p class="aviso-cvv">
+                Se quiser conversar com um profissional, ligue 188 (CVV).
+            </p>
+
+            <a href="/" class="botao botao-principal">Voltar ao início</a>
+        </section>
     </div>
 
 </main>

@@ -1,4 +1,3 @@
-
 const pagina = document.body.dataset.page;
 
 
@@ -63,62 +62,95 @@ if (pagina === "chat") {
     let encerrando = false;
 
 
+    /* ---------- Elementos dos popups ---------- */
+
+    const modalModeracao = document.getElementById("modal-moderacao");
+    const modalRisco = document.getElementById("modal-risco");
+    const fecharModeracao = document.getElementById("fechar-moderacao");
+    const fecharRisco = document.getElementById("fechar-risco");
+    const fundoModalModeracao = document.getElementById("fundo-modal-moderacao");
+    const fundoModalRisco = document.getElementById("fundo-modal-risco");
+    const textoRisco = document.getElementById("texto-risco");
+
+
+    /* ---------- Elementos da avaliação ---------- */
+
+    const modalAvaliacao = document.getElementById("modal-avaliacao");
+    const botaoVoltarAvaliacao = document.getElementById("voltar-avaliacao");
+    const botoesAvaliacao = document.querySelectorAll("[data-avaliacao]");
+    const mensagemAvaliacao = document.getElementById("mensagem-avaliacao");
+
+
+    /* ---------- Novos elementos ---------- */
+
+    const modalAgradecimento = document.getElementById("modal-agradecimento");
+    const modalDialogo = document.getElementById("modal-dialogo");
+    const dialogoTitulo = document.getElementById("dialogo-titulo");
+    const dialogoTexto = document.getElementById("dialogo-texto");
+    const dialogoConfirmar = document.getElementById("dialogo-confirmar");
+    const dialogoCancelar = document.getElementById("dialogo-cancelar");
+    const contador = document.getElementById("contador-caracteres");
+    const estadoConexao = document.getElementById("estado-conexao");
+
+
     /* =================================
-       ELEMENTOS DOS POPUPS
+       DIÁLOGO PRÓPRIO (no lugar de alert e confirm)
     ================================= */
 
-    const modalModeracao =
-        document.getElementById("modal-moderacao");
+    let acaoConfirmar = null;
+    let acaoCancelar = null;
 
-    const modalRisco =
-        document.getElementById("modal-risco");
+    function abrirDialogo(opcoes) {
 
-    const fecharModeracao =
-        document.getElementById("fechar-moderacao");
+        dialogoTitulo.textContent = opcoes.titulo;
+        dialogoTexto.textContent = opcoes.texto;
 
-    const fecharRisco =
-        document.getElementById("fechar-risco");
+        dialogoConfirmar.textContent = opcoes.confirmar || "Entendi";
+        dialogoCancelar.textContent = opcoes.cancelar || "";
+        dialogoCancelar.hidden = !opcoes.cancelar;
 
-    const fundoModalModeracao =
-        document.getElementById("fundo-modal-moderacao");
+        acaoConfirmar = opcoes.aoConfirmar || null;
+        acaoCancelar = opcoes.aoCancelar || null;
 
-    const fundoModalRisco =
-        document.getElementById("fundo-modal-risco");
+        modalDialogo.hidden = false;
 
-    const textoRisco =
-        document.getElementById("texto-risco");
+        dialogoConfirmar.focus();
+
+    }
+
+    function fecharDialogo(confirmado) {
+
+        const acao = confirmado ? acaoConfirmar : acaoCancelar;
+
+        modalDialogo.hidden = true;
+
+        acaoConfirmar = null;
+        acaoCancelar = null;
+
+        if (acao) acao();
+
+    }
+
+    dialogoConfirmar.addEventListener("click", function() {
+        fecharDialogo(true);
+    });
+
+    dialogoCancelar.addEventListener("click", function() {
+        fecharDialogo(false);
+    });
 
 
     /* =================================
-       ELEMENTOS DA AVALIAÇÃO
-    ================================= */
-
-    const modalAvaliacao =
-        document.getElementById("modal-avaliacao");
-
-    const botaoVoltarAvaliacao =
-        document.getElementById("voltar-avaliacao");
-
-    const botoesAvaliacao =
-        document.querySelectorAll("[data-avaliacao]");
-
-    const mensagemAvaliacao =
-        document.getElementById("mensagem-avaliacao");
-
-
-    /* =================================
-       MOSTRA POPUP DE MODERAÇÃO
+       POPUP DE MODERAÇÃO
     ================================= */
 
     function mostrarPopupModeracao() {
-
         modalModeracao.hidden = false;
-
     }
 
 
     /* =================================
-       MOSTRA POPUP DE RISCO
+       POPUP DE RISCO (CVV 188)
     ================================= */
 
     function mostrarPopupRisco(mensagemBloqueada) {
@@ -144,7 +176,7 @@ if (pagina === "chat") {
 
 
     /* =================================
-       FECHA OS POPUPS
+       FECHAR OS POPUPS
     ================================= */
 
     function fecharPopupModeracao() {
@@ -155,42 +187,42 @@ if (pagina === "chat") {
         modalRisco.hidden = true;
     }
 
-    fecharModeracao.addEventListener(
-        "click",
-        fecharPopupModeracao
-    );
-
-    fundoModalModeracao.addEventListener(
-        "click",
-        fecharPopupModeracao
-    );
-
-    fecharRisco.addEventListener(
-        "click",
-        fecharPopupRisco
-    );
-
-    fundoModalRisco.addEventListener(
-        "click",
-        fecharPopupRisco
-    );
+    fecharModeracao.addEventListener("click", fecharPopupModeracao);
+    fundoModalModeracao.addEventListener("click", fecharPopupModeracao);
+    fecharRisco.addEventListener("click", fecharPopupRisco);
+    fundoModalRisco.addEventListener("click", fecharPopupRisco);
 
 
     /* =================================
-       ABRE A AVALIAÇÃO
+       BOTÃO "AJUDA AGORA" DO MENU LATERAL
+    ================================= */
+
+    document.querySelectorAll("[data-abrir-risco]").forEach(function(item) {
+
+        item.addEventListener("click", function(evento) {
+
+            evento.preventDefault();
+
+            textoRisco.textContent =
+                "Se você está passando por um momento difícil, " +
+                "o CVV atende de graça, 24 horas por dia.";
+
+            modalRisco.hidden = false;
+
+        });
+
+    });
+
+
+    /* =================================
+       AVALIAÇÃO
     ================================= */
 
     function mostrarAvaliacao() {
-
         modalAvaliacao.hidden = false;
-
     }
 
-
-    /* =================================
-       VOLTA PARA A CONVERSA
-    ================================= */
-
+    // Volta para a conversa.
     botaoVoltarAvaliacao.addEventListener("click", function() {
 
         modalAvaliacao.hidden = true;
@@ -201,11 +233,7 @@ if (pagina === "chat") {
 
     });
 
-
-    /* =================================
-       ENVIA A AVALIAÇÃO
-    ================================= */
-
+    // Envia a avaliação.
     botoesAvaliacao.forEach(function(botao) {
 
         botao.addEventListener("click", async function() {
@@ -222,8 +250,7 @@ if (pagina === "chat") {
 
             botaoVoltarAvaliacao.disabled = true;
 
-            mensagemAvaliacao.textContent =
-                "Registrando sua avaliação...";
+            mensagemAvaliacao.textContent = "Registrando sua avaliação...";
 
             try {
 
@@ -249,12 +276,9 @@ if (pagina === "chat") {
                     );
                 }
 
-                mensagemAvaliacao.textContent =
-                    "Obrigado por compartilhar sua opinião!";
-
-                setTimeout(function() {
-                    window.location.href = "/";
-                }, 1200);
+                // Mostra a tela de agradecimento.
+                modalAvaliacao.hidden = true;
+                modalAgradecimento.hidden = false;
 
             } catch (erro) {
 
@@ -286,38 +310,54 @@ if (pagina === "chat") {
 
         const elemento = document.createElement("div");
 
-        // Identifica se a mensagem foi enviada por você.
-        const minhaMensagem =
-            mensagem.remetente_id === usuarioId;
+        elemento.classList.add("mensagem");
 
-        elemento.className = minhaMensagem
-            ? "mensagem minha"
-            : "mensagem outra";
+        // Identifica o papel de quem enviou a mensagem.
+        const papelRemetente = String(
+            mensagem.papel || ""
+        ).trim().toLowerCase();
+
+        // Define o alinhamento de acordo com o participante.
+        if (papelRemetente === "ouvinte") {
+
+            elemento.classList.add("outra", "ouvinte");
+            elemento.style.alignSelf = "flex-start";
+
+        } else if (papelRemetente === "estudante") {
+
+            elemento.classList.add("minha", "estudante");
+            elemento.style.alignSelf = "flex-end";
+
+        } else {
+
+            elemento.classList.add("outra");
+            elemento.style.alignSelf = "flex-start";
+
+            console.warn("Papel da mensagem não reconhecido:", mensagem);
+
+        }
+
 
         // Identificação do participante.
         const identificacao = document.createElement("span");
 
         identificacao.className = "identificacao-mensagem";
 
-        if (mensagem.papel === "estudante") {
-
+        if (papelRemetente === "estudante") {
             identificacao.textContent = "Estudante";
-
-        } else if (mensagem.papel === "ouvinte") {
-
+        } else if (papelRemetente === "ouvinte") {
             identificacao.textContent = "Ouvinte";
-
         } else {
-
             identificacao.textContent = "Participante";
-
         }
+
 
         // Texto da mensagem.
         const conteudo = document.createElement("div");
 
         conteudo.className = "conteudo-mensagem";
         conteudo.textContent = mensagem.conteudo;
+
 
         // Horário da mensagem.
         const horario = document.createElement("small");
@@ -330,6 +370,7 @@ if (pagina === "chat") {
             hour: "2-digit",
             minute: "2-digit"
         });
+
 
         elemento.appendChild(identificacao);
         elemento.appendChild(conteudo);
@@ -356,16 +397,23 @@ if (pagina === "chat") {
         try {
 
             const respostaStatus = await fetch("/api/status");
-
             const dadosStatus = await respostaStatus.json();
 
             if (encerrando) return;
 
             if (dadosStatus.status === "encerrado") {
 
-                alert("Este atendimento foi encerrado.");
+                // Para de atualizar o chat e avisa a pessoa.
+                encerrando = true;
 
-                window.location.href = "/";
+                abrirDialogo({
+                    titulo: "Atendimento encerrado",
+                    texto: "Este atendimento foi encerrado e a conversa foi apagada.",
+                    confirmar: "Voltar ao início",
+                    aoConfirmar: function() {
+                        window.location.href = "/";
+                    }
+                });
 
                 return;
 
@@ -445,10 +493,10 @@ if (pagina === "chat") {
 
                 if (!mensagemBloqueada) {
 
-                    alert(
-                        dados.erro ||
-                        "Não foi possível enviar a mensagem."
-                    );
+                    abrirDialogo({
+                        titulo: "Mensagem não enviada",
+                        texto: dados.erro || "Não foi possível enviar a mensagem."
+                    });
 
                 }
 
@@ -457,12 +505,16 @@ if (pagina === "chat") {
             }
 
             campo.value = "";
+            campo.dispatchEvent(new Event("input"));
 
             await carregarMensagens();
 
         } catch (erro) {
 
-            alert("Não foi possível enviar. Verifique sua conexão.");
+            abrirDialogo({
+                titulo: "Sem conexão",
+                texto: "Não foi possível enviar. Verifique sua conexão e tente de novo."
+            });
 
         } finally {
 
@@ -481,20 +533,50 @@ if (pagina === "chat") {
 
     botaoEncerrar.addEventListener("click", function() {
 
-        const confirmar = confirm(
-            "Deseja encerrar o atendimento? " +
-            "Antes, gostaríamos de saber como foi sua experiência."
-        );
+        abrirDialogo({
+            titulo: "Encerrar o atendimento?",
+            texto: "Antes de sair, gostaríamos de saber como foi sua experiência.",
+            confirmar: "Encerrar",
+            cancelar: "Continuar conversando",
+            aoConfirmar: function() {
 
-        if (!confirmar) return;
+                encerrando = true;
 
-        encerrando = true;
+                botaoEncerrar.disabled = true;
 
-        botaoEncerrar.disabled = true;
+                mostrarAvaliacao();
 
-        mostrarAvaliacao();
+            }
+        });
 
     });
+
+
+    /* =================================
+       CONTADOR DE CARACTERES E STATUS
+    ================================= */
+
+    function atualizarContador() {
+
+        const tamanho = campo.value.length;
+
+        contador.textContent = tamanho + " / " + campo.maxLength;
+
+        contador.classList.toggle(
+            "perto-do-limite",
+            tamanho >= campo.maxLength * 0.9
+        );
+
+    }
+
+    campo.addEventListener("input", atualizarContador);
+
+    atualizarContador();
+
+    estadoConexao.textContent =
+        document.body.dataset.role === "ouvinte"
+            ? "Estudante conectado"
+            : "Ouvinte conectado";
 
 
     carregarMensagens();

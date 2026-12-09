@@ -136,12 +136,13 @@ def listar_mensagens(conversa_id):
                 mensagens.remetente_id,
                 mensagens.conteudo,
                 mensagens.criada_em,
-                usuarios.papel
+                usuarios.papel AS papel
 
             FROM mensagens
 
-            LEFT JOIN usuarios
+            INNER JOIN usuarios
             ON usuarios.id = mensagens.remetente_id
+            AND usuarios.conversa_id = mensagens.conversa_id
 
             WHERE mensagens.conversa_id = ?
 
